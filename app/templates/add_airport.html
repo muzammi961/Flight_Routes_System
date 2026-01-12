@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Airport Route Manager</title>
+</head>
+<body class="bg-white text-black min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-black mb-3">Add Airport Route</h1>
+            <p class="text-gray-800 text-lg">Manage your airport binary tree structure</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 border border-gray-300">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold text-black">New Airport Details</h2>
+                    </div>
+
+                    <form method="POST" class="space-y-8">
+                        {% csrf_token %}
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                            <div class="space-y-3">
+                                <label class="block text-sm font-semibold text-gray-800 uppercase tracking-wider">
+                                    Airport Code
+                                    <span class="text-red-600 ml-1">*</span>
+                                </label>
+                                <input type="text" name="code" required
+                                    class="w-full px-5 py-3.5 border-2 border-gray-300 rounded-xl focus:border-gray-800 focus:ring-4 focus:ring-gray-200 transition-all duration-300 outline-none"
+                                    placeholder="e.g., LAX">
+                            </div>
+                            <div class="space-y-3">
+                                <label class="block text-sm font-semibold text-gray-800 uppercase tracking-wider">
+                                    Position
+                                    <span class="text-red-600 ml-1">*</span>
+                                </label>
+                                <input type="text" name="position" required
+                                    class="w-full px-5 py-3.5 border-2 border-gray-300 rounded-xl focus:border-gray-800 focus:ring-4 focus:ring-gray-200 transition-all duration-300 outline-none"
+                                    placeholder="e.g., Root, Left, Right">
+                            </div>
+                            <div class="space-y-3">
+                                <label class="block text-sm font-semibold text-gray-800 uppercase tracking-wider">
+                                    Duration (minutes)
+                                    <span class="text-red-600 ml-1">*</span>
+                                </label>
+                                <input type="number" name="duration" required
+                                    class="w-full px-5 py-3.5 border-2 border-gray-300 rounded-xl focus:border-gray-800 focus:ring-4 focus:ring-gray-200 transition-all duration-300 outline-none"
+                                    placeholder="120">
+                            </div>
+                        </div>
+                        <div class="bg-gray-100 p-6 rounded-2xl border border-gray-300">
+                            <h3 class="text-lg font-semibold text-black mb-6 flex items-center">
+                                <svg class="w-5 h-5 mr-2 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                                </svg>
+                                Child Connections
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-3">
+                                    <label class="block text-sm font-semibold text-gray-800">
+                                        Left Child
+                                    </label>
+                                    <div class="relative">
+                                        <select name="left"
+                                            class="w-full px-5 py-3.5 border-2 border-gray-300 rounded-xl focus:border-gray-800 focus:ring-4 focus:ring-gray-200 appearance-none bg-white transition-all duration-300 outline-none">
+                                            <option value="" class="text-gray-500">Select an airport</option>
+                                            {% for airport in airports %}
+                                                <option value="{{ airport.id }}" class="text-gray-800">{{ airport.code }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none">
+                                            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="block text-sm font-semibold text-gray-800">
+                                        Right Child
+                                    </label>
+                                    <div class="relative">
+                                        <select name="right"
+                                            class="w-full px-5 py-3.5 border-2 border-gray-300 rounded-xl focus:border-gray-800 focus:ring-4 focus:ring-gray-200 appearance-none bg-white transition-all duration-300 outline-none">
+                                            <option value="" class="text-gray-500">Select an airport</option>
+                                            {% for airport in airports %}
+                                                <option value="{{ airport.id }}" class="text-gray-800">{{ airport.code }}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none">
+                                            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <button type="submit"
+                                class="w-full bg-gray-800 hover:bg-black text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-gray-300">
+                                <span class="flex items-center justify-center">
+                                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                    Add Airport
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-300">
+                    <h2 class="text-2xl font-bold text-black mb-8">Route Analysis</h2>
+                    
+                    <div class="space-y-4">
+                        <a href="{% url 'nth_node' %}"
+                            class="group block p-5 bg-gray-50 hover:bg-gray-100 border-2 border-gray-300 hover:border-gray-500 rounded-xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gray-200 group-hover:bg-gray-300 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                                    <span class="text-gray-800 font-bold">Q1</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-black group-hover:text-gray-900">Find Nth Node</h3>
+                                    <p class="text-sm text-gray-700 group-hover:text-gray-800">Question 1</p>
+                                </div>
+                                <svg class="w-5 h-5 text-gray-600 group-hover:text-gray-800 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </div>
+                        </a>  
+                        <a href="{% url 'longest_node' %}"
+                            class="group block p-5 bg-gray-50 hover:bg-gray-100 border-2 border-gray-300 hover:border-gray-500 rounded-xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gray-200 group-hover:bg-gray-300 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                                    <span class="text-gray-800 font-bold">Q2</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-black group-hover:text-gray-900">Longest Duration</h3>
+                                    <p class="text-sm text-gray-700 group-hover:text-gray-800">Question 2</p>
+                                </div>
+                                <svg class="w-5 h-5 text-gray-600 group-hover:text-gray-800 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </div>
+                        </a>
+                        
+                        <a href="{% url 'shortest_between_two' %}"
+                            class="group block p-5 bg-gray-50 hover:bg-gray-100 border-2 border-gray-300 hover:border-gray-500 rounded-xl transition-all duration-300 transform hover:-translate-y-1">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gray-200 group-hover:bg-gray-300 rounded-lg flex items-center justify-center mr-4 transition-colors">
+                                    <span class="text-gray-800 font-bold">Q3</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-black group-hover:text-gray-900">Shortest Between Two</h3>
+                                    <p class="text-sm text-gray-700 group-hover:text-gray-800">Question 3</p>
+                                </div>
+                                <svg class="w-5 h-5 text-gray-600 group-hover:text-gray-800 transform group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-300 h-fit sticky top-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-2xl font-bold text-black">Existing Airports</h2>
+                        <span class="bg-gray-200 text-gray-800 text-sm font-bold px-4 py-1.5 rounded-full">
+                            {{ airports|length }}
+                        </span>
+                    </div>
+                    
+                    {% if airports %}
+                    <div class="space-y-4 max-h-[600px] overflow-y-auto pr-3">
+                        {% for airport in airports %}
+                        <div class="group p-5 bg-gray-50 hover:bg-gray-100 rounded-xl border-2 border-gray-300 hover:border-gray-500 transition-all duration-300">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center mr-4">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-black text-lg">{{ airport.code }}</h3>
+                                        <p class="text-sm text-gray-700">{{ airport.position }}</p>
+                                    </div>
+                                </div>
+                                <span class="bg-gray-200 group-hover:bg-gray-300 text-gray-800 font-bold px-3 py-1 rounded-full transition-colors">
+                                    {{ airport.duration }}m
+                                </span>
+                            </div>
+                            
+                            <div class="flex items-center text-sm text-gray-600">
+                                <div class="flex items-center mr-6">
+                                    <svg class="w-4 h-4 mr-1 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                    </svg>
+                                    <span class="font-medium">{{ airport.left.code|default:"No Left" }}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <svg class="w-4 h-4 mr-1 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                                    </svg>
+                                    <span class="font-medium">{{ airport.right.code|default:"No Right" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-10">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-10 h-10 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">No Airports Yet</h3>
+                        <p class="text-gray-600">Add your first airport route to get started</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-300">
+                        <p class="text-sm text-gray-600 text-center">
+                            <span class="font-semibold text-gray-800">Note:</span> 
+                            Airport structure follows binary tree hierarchy
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        .overflow-y-auto::-webkit-scrollbar {width: 8px;}
+        .overflow-y-auto::-webkit-scrollbar-track {background: #f1f1f1;border-radius: 10px;}
+        .overflow-y-auto::-webkit-scrollbar-thumb {background: #c1c1c1;border-radius: 10px;}
+        .overflow-y-auto::-webkit-scrollbar-thumb:hover {background: #a1a1a1;}
+        * {transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;}
+        input:focus, select:focus {box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);}
+        body {color: #000000;}
+        .text-gray-800 {color: #1f2937;}
+        .text-gray-700 {color: #374151;}
+        .text-gray-600 {color: #4b5563;}
+        .text-gray-500 {color: #6b7280;}
+    </style>
+</body>
+</html>
